@@ -11,17 +11,27 @@ android {
         applicationId = "com.google.android.apps.photos"
         minSdk = 29
         targetSdk = 35
-        versionCode = 10
-        versionName = "2.0.1"
+        versionCode = providers.gradleProperty("gphotosshim.versionCode").get().toInt()
+        versionName = providers.gradleProperty("gphotosshim.versionName").get()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    signingConfigs {
-        create("release") {
-            enableV3Signing = true
-            enableV4Signing = true
+    // Release signing comes from the environment, which only the release workflow sets. Without
+    // it, release builds come out unsigned.
+    val keystore = providers.environmentVariable("ANDROID_KEYSTORE_FILE").orNull
+    if (keystore != null) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").get()
+                keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS").get()
+                keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD").get()
+                enableV3Signing = true
+                enableV4Signing = true
+            }
         }
+        buildTypes { getByName("release") { signingConfig = signingConfigs.getByName("release") } }
     }
 
     buildTypes {
@@ -32,7 +42,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("release")
         }
         debug {
             signingConfig = signingConfigs.getByName("debug")

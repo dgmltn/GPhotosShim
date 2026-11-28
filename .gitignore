@@ -39,5 +39,5 @@ proguard/
 
 # Sigining keys
 signing
-
-gradle*.properties
+*.jks
+*.keystore

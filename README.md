@@ -30,6 +30,10 @@ GPhotosShim registers itself to handle `android.provider.action.REVIEW` intents,
 3. Open Google Camera and take a photo.
 4. Tap the preview circle. When prompted, select your preferred gallery app and tap **"Always"**.
 
+## Releases
+
+See [RELEASES.md](RELEASES.md) for making a release.
+
 ---
 
 Built on other work done by ryosoftware ([here](https://github.com/ryosoftware/GPhotosShim)) and CaramelFur ([here](https://github.com/CaramelFur/GPhotosShim)).
